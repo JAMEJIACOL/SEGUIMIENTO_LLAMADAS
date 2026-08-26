@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRUPO DE CONEXIÓN WILSON Y SANDRA</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        presencia: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                        },
+                        faith: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- html2pdf for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+        }
+        .touch-scroll-x {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-800 dark:text-slate-100 dark:bg-slate-900 transition-colors duration-200">
+
+    <div class="min-h-full flex flex-col">
+        <!-- Header Nav -->
+        <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 shadow-sm no-print">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    
+                    <!-- Title & Logo -->
+                    <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                        <div class="bg-presencia-600 text-white p-2 sm:p-2.5 rounded-xl shadow-md shadow-presencia-500/20 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-church text-lg sm:text-xl"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h1 class="font-bold text-sm sm:text-base md:text-lg leading-snug text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                <span class="truncate">GRUPO DE CONEXIÓN WILSON Y SANDRA</span>
+                                <span class="text-[10px] sm:text-xs font-normal px-2 py-0.5 rounded-full bg-presencia-50 text-presencia-700 dark:bg-presencia-950 dark:text-presencia-300 border border-presencia-200 dark:border-presencia-800 shrink-0">Su Presencia</span>
+                                <!-- Cloud Sync Indicator -->
+                                <span id="cloudStatusBadge" class="inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span>Nube Activa</span>
+                                </span>
+                            </h1>
+                            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Control y registro de llamadas de discipulado</p>
+                        </div>
+                    </div>
+
+                    <!-- Header Actions -->
+                    <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full md:w-auto overflow-x-auto custom-scrollbar pb-1 md:pb-0">
+                        <button id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg border border-slate-200 dark:border-slate-700 transition shrink-0">
+                            <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+                            <i class="fa-solid fa-sun hidden dark:inline text-sm"></i>
+                        </button>
+                        
+                        <button onclick="exportToPDF()" title="Exportar Reporte PDF para tu Líder" class="inline-flex items-center space-x-1 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium hover:bg-rose-100 dark:hover:bg-rose-900/50 transition shrink-0">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>PDF</span>
+                        </button>
+
+                        <button onclick="exportToCSV()" title="Exportar archivo CSV / Excel" class="inline-flex items-center space-x-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition shrink-0">
+                            <i class="fa-solid fa-file-excel"></i>
+                            <span class="hidden xs:inline">Excel</span>
+                        </button>
+
+                        <button onclick="openNewDiscipleModal()" class="inline-flex items-center space-x-1 bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium shadow-md transition active:scale-95 shrink-0">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span class="hidden sm:inline">+ Discípulo</span>
+                            <span class="sm:hidden">+ Nuevo</span>
+                        </button>
+
+                        <button onclick="openModal()" class="inline-flex items-center space-x-1.5 bg-presencia-600 hover:bg-presencia-700 text-white px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium shadow-md shadow-presencia-600/20 transition active:scale-95 shrink-0">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Llamada</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2 border-t border-slate-200 dark:border-slate-700/80 pt-2.5 mt-2 overflow-x-auto touch-scroll-x custom-scrollbar no-print">
+                    <span class="text-[11px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1 shrink-0 flex items-center gap-1">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span class="hidden xs:inline">Hojas:</span>
+                    </span>
+                    
+                    <div id="familyTabsContainer" class="flex space-x-1.5 sm:space-x-2 shrink-0">
+                        <!-- Dynamic Tabs inserted here -->
+                    </div>
+
+                    <button onclick="openNewFamilyModal()" class="px-2.5 py-1.5 text-xs font-medium text-presencia-600 dark:text-presencia-400 bg-presencia-50 hover:bg-presencia-100 dark:bg-presencia-950/50 dark:hover:bg-presencia-900/50 rounded-lg border border-presencia-200 dark:border-presencia-800 transition shrink-0 flex items-center gap-1">
+                        <i class="fa-solid fa-folder-plus text-xs"></i>
+                        <span>Nueva Hoja</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
+
+            <!-- Purpose Notice Box -->
+            <div class="bg-blue-50/80 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 rounded-xl p-3 sm:p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 no-print">
+                <div class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-info text-presencia-600 text-base mt-0.5 shrink-0"></i>
+                    <div class="space-y-1">
+                        <p class="font-semibold text-slate-900 dark:text-white">Fin de la llamada de discipulado:</p>
+                        <p>1. Saludar &bull; 2. Invitar a la próxima reunión del grupo de conexión &bull; 3. Petición de oración.</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 italic"><span class="font-semibold text-amber-600 dark:text-amber-400">NOTA:</span> Si la persona está atravesando dificultades o necesita acompañamiento, categorízala como <strong>Apoyo Pastoral</strong> para coordinar con los líderes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPIs Cards Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 no-print">
+                <!-- Total Calls -->
+                <div class="bg-white dark:bg-slate-800 p-3.5 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Llamadas</p>
+                            <h3 id="kpiTotal" class="text-xl sm:text-2xl font-bold mt-0.5 sm:mt-1 text-slate-900 dark:text-white">0</h3>
+                        </div>
+                        <span class="p-2 sm:p-2.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg shrink-0">
+                            <i class="fa-solid fa-phone-volume text-sm sm:text-base"></i>
+                        </span>
+                    </div>
+                    <div class="mt-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">En esta hoja</div>
+                </div>
+
+                <!-- Contacted Disciples -->
+                <div class="bg-white dark:bg-slate-800 p-3.5 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Contactados</p>
+                            <h3 id="kpiExitosas" class="text-xl sm:text-2xl font-bold mt-0.5 sm:mt-1 text-emerald-600 dark:text-emerald-400">0</h3>
+                        </div>
+                        <span class="p-2 sm:p-2.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg shrink-0">
+                            <i class="fa-solid fa-user-check text-sm sm:text-base"></i>
+                        </span>
+                    </div>
+                    <div class="mt-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Llamada o chat</div>
+                </div>
+
+                <!-- Pending Calls -->
+                <div class="bg-white dark:bg-slate-800 p-3.5 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Pendientes</p>
+                            <h3 id="kpiPendientes" class="text-xl sm:text-2xl font-bold mt-0.5 sm:mt-1 text-amber-500 dark:text-amber-400">0</h3>
+                        </div>
+                        <span class="p-2 sm:p-2.5 bg-amber-50 dark:bg-amber-900/30 text-amber-500 dark:text-amber-400 rounded-lg shrink-0">
+                            <i class="fa-solid fa-clock-rotate-left text-sm sm:text-base"></i>
+                        </span>
+                    </div>
+                    <div class="mt-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Por re-llamar</div>
+                </div>
+
+                <!-- Prayer Requests Count -->
+                <div class="bg-white dark:bg-slate-800 p-3.5 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Motivos Oración</p>
+                            <h3 id="kpiOracion" class="text-xl sm:text-2xl font-bold mt-0.5 sm:mt-1 text-faith-600 dark:text-faith-400">0</h3>
+                        </div>
+                        <span class="p-2 sm:p-2.5 bg-purple-50 dark:bg-purple-900/30 text-faith-600 dark:text-faith-400 rounded-lg shrink-0">
+                            <i class="fa-solid fa-hands-praying text-sm sm:text-base"></i>
+                        </span>
+                    </div>
+                    <div class="mt-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Intercesión</div>
+                </div>
+
+                <!-- Contact Effectiveness Rate -->
+                <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-800 p-3.5 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Efectividad Semanal</p>
+                            <h3 id="kpiEfectividad" class="text-xl sm:text-2xl font-bold mt-0.5 sm:mt-1 text-presencia-600 dark:text-presencia-400">0%</h3>
+                        </div>
+                        <span class="p-2 sm:p-2.5 bg-sky-50 dark:bg-sky-900/30 text-presencia-600 dark:text-presencia-400 rounded-lg shrink-0">
+                            <i class="fa-solid fa-chart-pie text-sm sm:text-base"></i>
+                        </span>
+                    </div>
+                    <div class="mt-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">% efectividad semanal</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 no-print">
+                <!-- Bar Chart: Calls by Motivo -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-column text-presencia-600"></i>
+                            <span>Motivo Pastoral de la Llamada</span>
+                        </h2>
+                        <span id="activeFamilyBadge" class="text-[11px] sm:text-xs bg-presencia-100 dark:bg-presencia-900 text-presencia-700 dark:text-presencia-300 px-2.5 py-0.5 sm:py-1 rounded-full font-medium">Hoja: Familia Mejía</span>
+                    </div>
+                    <div class="h-48 sm:h-60 relative">
+                        <canvas id="motivoChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Donut Chart: Calls by Status -->
+                <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-3">
+                        <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-faith-500"></i>
+                            <span>Estado de Contacto</span>
+                        </h2>
+                        <span class="text-[11px] sm:text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">Resumen</span>
+                    </div>
+                    <div class="h-48 sm:h-60 relative flex items-center justify-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="printableArea" class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+                
+                <!-- Printable Report Header -->
+                <div class="hidden print-only p-6 border-b border-slate-300 bg-slate-50">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h1 class="text-2xl font-bold text-slate-900">GRUPO DE CONEXIÓN WILSON Y SANDRA</h1>
+                            <p class="text-sm text-slate-600">Iglesia El Lugar de Su Presencia • Reporte de Seguimiento a Discípulos</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-semibold text-presencia-700" id="printFamilyTitle">Familia Mejía</p>
+                            <p class="text-xs text-slate-500" id="printDateGenerated">Fecha de reporte: --</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters Toolbar -->
+                <div class="p-3.5 sm:p-5 border-b border-slate-200 dark:border-slate-700 space-y-3 sm:space-y-4 no-print">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-book-open-reader text-presencia-600"></i>
+                            <span>Registro de Discípulos</span>
+                            <span id="recordCountBadge" class="text-[10px] sm:text-xs font-semibold bg-presencia-50 text-presencia-700 dark:bg-presencia-950/60 dark:text-presencia-300 border border-presencia-200 dark:border-presencia-800 px-2 py-0.5 rounded-full">0 registros</span>
+                        </h2>
+
+                        <!-- Secondary action buttons -->
+                        <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto text-xs">
+                            <button onclick="resetFilters()" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 underline py-1">
+                                Restablecer
+                            </button>
+                            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-file-import"></i>
+                                <span>Importar CSV</span>
+                                <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importCSV(event)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Search and Filter Selects Grid -->
+                    <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+                        <!-- Search Box -->
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Buscar discípulo, tel, oración..." class="w-full pl-9 pr-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                        </div>
+
+                        <!-- Filter Status -->
+                        <div>
+                            <select id="filterStatus" onchange="applyFilters()" class="w-full py-2 px-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                                <option value="ALL">Todos los Estados</option>
+                                <option value="Contactado">Contactado / Hablé con él</option>
+                                <option value="Pendiente">Pendiente de Re-llamar</option>
+                                <option value="No Contestó">No Contestó</option>
+                                <option value="WhatsApp Enviado">WhatsApp Enviado</option>
+                                <option value="Apoyo Pastoral">Apoyo Pastoral Urgente</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter Motivo -->
+                        <div>
+                            <select id="filterMotivo" onchange="applyFilters()" class="w-full py-2 px-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                                <option value="ALL">Todos los Motivos</option>
+                                <option value="Seguimiento Semanal">Seguimiento Semanal</option>
+                                <option value="Petición de Oración">Petición de Oración</option>
+                                <option value="Invitación a Iglesia / Evento">Invitación a Iglesia / Evento</option>
+                                <option value="Consolidación">Consolidación</option>
+                                <option value="Chequeo de Asistencia">Chequeo de Asistencia</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter Date -->
+                        <div>
+                            <input type="date" id="filterDate" onchange="applyFilters()" class="w-full py-2 px-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto touch-scroll-x custom-scrollbar">
+                    <table class="w-full text-left text-sm min-w-[700px]">
+                        <thead class="bg-slate-100 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 font-semibold uppercase text-[11px] tracking-wider">
+                            <tr>
+                                <th class="py-3 px-3.5 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-700 whitespace-nowrap" onclick="sortTable('fecha')">
+                                    Fecha / Hora <i class="fa-solid fa-sort text-slate-400 ml-1"></i>
+                                </th>
+                                <th class="py-3 px-3.5 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-700 whitespace-nowrap" onclick="sortTable('cliente')">
+                                    Discípulo <i class="fa-solid fa-sort text-slate-400 ml-1"></i>
+                                </th>
+                                <th class="py-3 px-3.5 whitespace-nowrap">Teléfono / WhatsApp</th>
+                                <th class="py-3 px-3.5 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-700 whitespace-nowrap" onclick="sortTable('motivo')">
+                                    Motivo Pastoral <i class="fa-solid fa-sort text-slate-400 ml-1"></i>
+                                </th>
+                                <th class="py-3 px-3.5 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-700 whitespace-nowrap" onclick="sortTable('estado')">
+                                    Estado <i class="fa-solid fa-sort text-slate-400 ml-1"></i>
+                                </th>
+                                <th class="py-3 px-3.5">Petición / Sucesos</th>
+                                <th class="py-3 px-3.5 text-center whitespace-nowrap">Próx. Llamada</th>
+                                <th class="py-3 px-3.5 text-right no-print whitespace-nowrap">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-700">
+                            <!-- Rows dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden py-10 px-4 text-center text-slate-500 dark:text-slate-400">
+                    <i class="fa-solid fa-hands-praying text-3xl mb-2 text-slate-300 dark:text-slate-600"></i>
+                    <p class="text-sm sm:text-base font-medium">No hay llamadas registradas en esta hoja</p>
+                    <p class="text-xs mt-1">Registra una nueva llamada con el botón "+ Llamada" para comenzar.</p>
+                </div>
+
+                <!-- Table Footer / Pagination -->
+                <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500 dark:text-slate-400 no-print">
+                    <span id="paginationInfo">Mostrando 0 de 0 registros</span>
+                    <div class="flex items-center space-x-2">
+                        <button id="btnPrevPage" onclick="changePage(-1)" class="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 transition">Anterior</button>
+                        <span id="pageIndicator" class="font-semibold text-slate-700 dark:text-slate-300">Pág. 1</span>
+                        <button id="btnNextPage" onclick="changePage(1)" class="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 transition">Siguiente</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal for Adding / Editing Pastoral Call -->
+    <div id="callModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 no-print">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-presencia-50/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center shrink-0">
+                <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-phone-plus text-presencia-600"></i>
+                    <span>Registrar Llamada Pastoral</span>
+                </h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="callForm" onsubmit="handleFormSubmit(event)" class="p-4 sm:p-6 space-y-3.5 overflow-y-auto custom-scrollbar">
+                <input type="hidden" id="callId">
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Grupo / Hoja Familiar *</label>
+                    <select id="familiaSelectInput" onchange="onFamilySelectChange(this.value)" required class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400">Seleccionar Discípulo *</label>
+                            <button type="button" onclick="openNewDiscipleModal()" class="text-[11px] text-presencia-600 dark:text-presencia-400 font-medium hover:underline">+ Crear Nuevo</button>
+                        </div>
+                        <select id="discipleDropdown" onchange="onDiscipleDropdownChange(this.value)" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white mb-2">
+                        </select>
+                        <input type="text" id="clienteInput" required placeholder="Nombre completo del Discípulo" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Teléfono / Celular *</label>
+                        <input type="text" id="telefonoInput" required placeholder="300 0000000" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Motivo de Llamada *</label>
+                        <select id="motivoInput" required class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                            <option value="Seguimiento Semanal">Seguimiento Semanal</option>
+                            <option value="Petición de Oración">Petición de Oración</option>
+                            <option value="Invitación a Iglesia / Evento">Invitación a Iglesia / Evento</option>
+                            <option value="Consolidación">Consolidación</option>
+                            <option value="Chequeo de Asistencia">Chequeo de Asistencia</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Estado de Contacto *</label>
+                        <select id="estadoInput" required class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                            <option value="Contactado">Contactado / Hablé con él</option>
+                            <option value="Pendiente">Pendiente / Volver a llamar</option>
+                            <option value="No Contestó">No Contestó</option>
+                            <option value="WhatsApp Enviado">WhatsApp Enviado</option>
+                            <option value="Apoyo Pastoral">Apoyo Pastoral Urgente</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Fecha y Hora *</label>
+                        <input type="datetime-local" id="fechaInput" required class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Próxima Re-llamada / Cita</label>
+                        <input type="date" id="proximoSeguimientoInput" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-faith-600 dark:text-faith-400 mb-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-hands-praying"></i>
+                        <span>Petición de Oración</span>
+                    </label>
+                    <input type="text" id="oracionInput" placeholder="Petición para interceder por él/ella..." class="w-full px-3 py-2 text-base sm:text-sm bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800 rounded-lg focus:ring-2 focus:ring-faith-500 focus:outline-none dark:text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Sucesos de la llamada / Notas para el Líder</label>
+                    <textarea id="notasInput" rows="2" placeholder="Resumen de lo hablado: ¿Asistirá este fin de semana a Su Presencia? Acontecimientos..." class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white"></textarea>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-3 border-t border-slate-200 dark:border-slate-700 shrink-0">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Cancelar</button>
+                    <button type="submit" id="btnSaveCall" class="px-4 py-2 bg-presencia-600 hover:bg-presencia-700 text-white rounded-lg text-sm font-medium shadow transition">Guardar Registro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding New Disciple Directly to a Family -->
+    <div id="newDiscipleModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 no-print">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto max-h-[90vh] flex flex-col">
+            <div class="px-5 py-3.5 bg-amber-500 text-white flex justify-between items-center shrink-0">
+                <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Agregar Nuevo Discípulo</span>
+                </h3>
+                <button onclick="closeNewDiscipleModal()" class="text-white hover:text-slate-200 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="newDiscipleForm" onsubmit="handleSaveNewDisciple(event)" class="p-4 sm:p-6 space-y-3.5 overflow-y-auto custom-scrollbar">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Familia / Hoja *</label>
+                    <select id="discipleFamilyInput" required class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none dark:text-white">
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Nombre *</label>
+                    <input type="text" id="discipleNombreInput" required placeholder="Ej: Camilo Andres" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none dark:text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Apellido *</label>
+                    <input type="text" id="discipleApellidoInput" required placeholder="Ej: Fonseca Corredor" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none dark:text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Celular *</label>
+                    <input type="text" id="discipleCelularInput" required placeholder="Ej: 3188571703" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none dark:text-white">
+                </div>
+                <div class="flex justify-end space-x-3 pt-3 border-t border-slate-200 dark:border-slate-700 shrink-0">
+                    <button type="button" onclick="closeNewDiscipleModal()" class="px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-sm font-medium shadow transition">Guardar Discípulo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding New Family / Sheet -->
+    <div id="newFamilyModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 no-print">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto flex flex-col">
+            <div class="px-5 py-3.5 bg-presencia-600 text-white flex justify-between items-center shrink-0">
+                <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-folder-plus"></i>
+                    <span>Crear Nueva Hoja / Familia</span>
+                </h3>
+                <button onclick="closeNewFamilyModal()" class="text-white hover:text-slate-200 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="newFamilyForm" onsubmit="handleSaveNewFamily(event)" class="p-4 sm:p-6 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1">Nombre del Grupo o Familia *</label>
+                    <input type="text" id="newFamilyNameInput" required placeholder="Ej: Familia Rodríguez" class="w-full px-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
+                </div>
+                <div class="flex justify-end space-x-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+                    <button type="button" onclick="closeNewFamilyModal()" class="px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-presencia-600 hover:bg-presencia-700 text-white rounded-lg text-sm font-medium shadow transition">Crear Hoja</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Details Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="p-6 space-y-4">
+                <div class="flex justify-between items-start">
+                    <span id="detailStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide"></span>
+                    <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                
+                <div>
+                    <span id="detailFamiliaTag" class="text-xs font-medium bg-presencia-50 text-presencia-700 dark:bg-presencia-950 dark:text-presencia-300 border border-presencia-200 dark:border-presencia-800 px-2 py-0.5 rounded-full"></span>
+                    <h3 id="detailCliente" class="text-xl font-bold text-slate-900 dark:text-white mt-1"></h3>
+                    <p id="detailTelefono" class="text-sm font-medium text-presencia-600 dark:text-presencia-400 mt-0.5 flex items-center gap-2"></p>
+                </div>
+                
+                <div class="border-t border-b border-slate-200 dark:border-slate-700 py-3 space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">Fecha y Hora:</span>
+                        <span id="detailFecha" class="font-semibold text-slate-800 dark:text-slate-200"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">Motivo Pastoral:</span>
+                        <span id="detailMotivo" class="font-semibold text-slate-800 dark:text-slate-200"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">Próximo Seguimiento:</span>
+                        <span id="detailProximo" class="font-semibold text-amber-600 dark:text-amber-400"></span>
+                    </div>
+                </div>
+
+                <!-- Prayer Request Highlight -->
+                <div id="detailOracionContainer" class="bg-purple-50 dark:bg-purple-950/40 p-3 rounded-xl border border-purple-200 dark:border-purple-800/60">
+                    <p class="text-xs font-bold uppercase tracking-wider text-faith-700 dark:text-faith-300 flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-hands-praying"></i>
+                        <span>Petición de Oración:</span>
+                    </p>
+                    <p id="detailOracion" class="text-sm text-slate-800 dark:text-slate-200 italic"></p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Sucesos / Notas de la Llamada:</p>
+                    <p id="detailNotas" class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700 italic min-h-[60px]"></p>
+                </div>
+
+                <div class="flex justify-end space-x-2 pt-2">
+                    <button onclick="closeDetailModal()" class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 py-2 rounded-lg text-sm font-medium transition">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-xl">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h4 id="confirmModalTitle" class="font-bold text-slate-900 dark:text-white">¿Eliminar registro?</h4>
+            </div>
+            <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Esta acción no se puede deshacer.</p>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button type="button" onclick="closeConfirmModal(false)" class="px-3.5 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Cancelar</button>
+                <button type="button" id="confirmModalActionBtn" onclick="closeConfirmModal(true)" class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-medium shadow transition">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 border border-slate-700 dark:border-slate-200 no-print">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-lg"></i>
+        <span id="toastMessage" class="text-sm font-medium"></span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'presencia-calls-app';
+        let firebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== 'undefined') {
+                firebaseConfig = JSON.parse(__firebase_config);
+            }
+        } catch(e) {
+            console.error("Firebase config parse error", e);
+        }
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let currentUser = null;
+
+        if (firebaseConfig) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        }
+
+        // Family groups & Master roster
+        let familyGroups = ['Familia Mejía', 'Familia Chimbí', 'Familia Reyes'];
+        let activeFamily = 'Familia Mejía';
+
+        const defaultMasterDisciples = {
+            'Familia Mejía': [
+                { nombre: 'Camilo Andres', apellido: 'fonseca Corredor', celular: '3188571703' },
+                { nombre: 'Diana Carolina', apellido: 'chacon Arenas', celular: '3208373014' },
+                { nombre: 'Oscar Orlando', apellido: 'Gomez Rodriguez', celular: '3203338580' },
+                { nombre: 'María Gisela', apellido: 'Moreno Nomesqui', celular: '3125917778' },
+                { nombre: 'José Iván', apellido: 'Zamudio Romero', celular: '3143945244' },
+                { nombre: 'Angélica María', apellido: 'Díaz Amado', celular: '3208996415' },
+                { nombre: 'Miguel', apellido: 'Rincón', celular: '3204933368' },
+                { nombre: 'Claudia', apellido: 'Suárez', celular: '3017025477' },
+                { nombre: 'Edgar Eduardo', apellido: 'Enciso Marin', celular: '3203278825' },
+                { nombre: 'Jenny', apellido: 'Gonzalez Franco', celular: '3112308189' }
+            ],
+            'Familia Chimbí': [
+                { nombre: 'Mario', apellido: 'Torres', celular: '3015224577' },
+                { nombre: 'Constanza', apellido: 'Florez', celular: '3012239280' },
+                { nombre: 'Héctor Enrique', apellido: 'Rincón Garzón', celular: '3057399095' },
+                { nombre: 'Lucy Amparo', apellido: 'Patarroyo Rojas', celular: '3114784130' },
+                { nombre: 'Hugo Leonardo', apellido: 'Torres Hernandez', celular: '3002414541' },
+                { nombre: 'Sandra Milena', apellido: 'Cabezas Gomez', celular: '3223471009' },
+                { nombre: 'Miguel Eduardo', apellido: 'Sierra Peña', celular: '3212899647' },
+                { nombre: 'Maria Nejidia', apellido: 'Madrigal Tique', celular: '3202364473' },
+                { nombre: 'Jaime Andres', apellido: 'Camacho Torres', celular: '3173973396' },
+                { nombre: 'Paula Veronica', apellido: 'Ruiz Castañeda', celular: '3183603049' }
+            ],
+            'Familia Reyes': []
+        };
+
+        const defaultInitialCalls = [
+            {
+                id: 'm1',
+                familia: 'Familia Mejía',
+                cliente: 'Camilo Andres fonseca Corredor',
+                telefono: '3188571703',
+                motivo: 'Seguimiento Semanal',
+                fecha: '2026-08-29T10:00',
+                estado: 'Contactado',
+                oracion: 'Por salud financiera y paz en su hogar',
+                proximoSeguimiento: '2026-09-05',
+                notas: 'Confirmó que asistirá con su esposa al culto el fin de semana en Su Presencia.'
+            },
+            {
+                id: 'm2',
+                familia: 'Familia Mejía',
+                cliente: 'Diana Carolina chacon Arenas',
+                telefono: '3208373014',
+                motivo: 'Petición de Oración',
+                fecha: '2026-08-29T11:30',
+                estado: 'Contactado',
+                oracion: 'Entrevista de trabajo este jueves',
+                proximoSeguimiento: '2026-09-03',
+                notas: 'Le compartí palabra de fortaleza. Orando en el grupo por la vacante laboral.'
+            },
+            {
+                id: 'm3',
+                familia: 'Familia Mejía',
+                cliente: 'Oscar Orlando Gomez Rodriguez',
+                telefono: '3203338580',
+                motivo: 'Invitación a Iglesia / Evento',
+                fecha: '2026-08-30T15:00',
+                estado: 'Pendiente',
+                oracion: 'Por trabajo y dirección espiritual',
+                proximoSeguimiento: '2026-09-01',
+                notas: 'Estaba ocupado en su trabajo. Me pidió llamarlo el martes en la tarde.'
+            },
+            {
+                id: 'c1',
+                familia: 'Familia Chimbí',
+                cliente: 'Mario Torres',
+                telefono: '3015224577',
+                motivo: 'Seguimiento Semanal',
+                fecha: '2026-08-29T14:00',
+                estado: 'Contactado',
+                oracion: 'Por sanidad de su familia',
+                proximoSeguimiento: '2026-09-05',
+                notas: 'Muy animado con el grupo de conexión. Confirmó asistencia.'
+            },
+            {
+                id: 'c2',
+                familia: 'Familia Chimbí',
+                cliente: 'Constanza Florez',
+                telefono: '3012239280',
+                motivo: 'Chequeo de Asistencia',
+                fecha: '2026-08-30T11:00',
+                estado: 'WhatsApp Enviado',
+                oracion: 'Por su emprendimiento',
+                proximoSeguimiento: '2026-09-02',
+                notas: 'Confirmó recibimiento de la información de la reunión.'
+            }
+        ];
+
+        let calls = [];
+        let disciplesStore = JSON.parse(JSON.stringify(defaultMasterDisciples));
+        let filteredCalls = [];
+        let currentPage = 1;
+        const rowsPerPage = 6;
+        let currentSortField = 'fecha';
+        let currentSortDirection = 'desc';
+
+        // Chart instances
+        let motivoChartInstance = null;
+        let statusChartInstance = null;
+
+        // Pending confirm action
+        let onConfirmAction = null;
+
+        // Helper paths
+        function getCallsCollection() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'calls');
+        }
+        function getDisciplesCollection() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'disciples');
+        }
+
+        async function initializeAppWithCloud() {
+            const isDark = localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            initCharts();
+            renderFamilyTabs();
+            populateFamilySelect();
+
+            if (!auth || !db) {
+                console.warn("Cloud backend not available in this environment. Falling back to local in-memory store.");
+                calls = [...defaultInitialCalls];
+                applyFilters();
+                return;
+            }
+
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error("Auth initialization error:", err);
+                try {
+                    await signInAnonymously(auth);
+                } catch(e) {
+                    console.error("Fallback anonymous auth error:", e);
+                }
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                if (!user) return;
+                setupRealtimeListeners();
+            });
+        }
+
+        function setupRealtimeListeners() {
+            if (!currentUser || !db) return;
+
+            // Config listener
+            const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'family_groups');
+            onSnapshot(configDocRef, async (snapshot) => {
+                if (snapshot.exists()) {
+                    const data = snapshot.data();
+                    if (data && Array.isArray(data.list) && data.list.length > 0) {
+                        familyGroups = data.list;
+                        renderFamilyTabs();
+                        populateFamilySelect();
+                    }
+                } else {
+                    await setDoc(configDocRef, { list: familyGroups });
+                }
+            }, (err) => console.error("Error listening to families config:", err));
+
+            // Disciples listener
+            const disciplesQuery = getDisciplesCollection();
+            onSnapshot(disciplesQuery, async (snapshot) => {
+                if (!snapshot.empty) {
+                    const loadedDisciples = {};
+                    familyGroups.forEach(f => loadedDisciples[f] = []);
+
+                    snapshot.forEach(docSnap => {
+                        const item = docSnap.data();
+                        const fam = item.familia || 'Familia Mejía';
+                        if (!loadedDisciples[fam]) loadedDisciples[fam] = [];
+                        loadedDisciples[fam].push({
+                            id: docSnap.id,
+                            nombre: item.nombre || '',
+                            apellido: item.apellido || '',
+                            celular: item.celular || ''
+                        });
+                    });
+                    disciplesStore = loadedDisciples;
+                    populateFamilySelect();
+                } else {
+                    for (const fam of Object.keys(defaultMasterDisciples)) {
+                        for (const d of defaultMasterDisciples[fam]) {
+                            await addDoc(getDisciplesCollection(), {
+                                familia: fam,
+                                nombre: d.nombre,
+                                apellido: d.apellido,
+                                celular: d.celular,
+                                createdAt: new Date().toISOString()
+                            });
+                        }
+                    }
+                }
+            }, (err) => console.error("Error listening to disciples:", err));
+
+            // Calls listener
+            const callsQuery = getCallsCollection();
+            onSnapshot(callsQuery, async (snapshot) => {
+                if (!snapshot.empty) {
+                    const cloudCalls = [];
+                    snapshot.forEach(docSnap => {
+                        cloudCalls.push({
+                            id: docSnap.id,
+                            ...docSnap.data()
+                        });
+                    });
+                    calls = cloudCalls;
+                    applyFilters();
+                } else {
+                    for (const c of defaultInitialCalls) {
+                        const { id, ...callData } = c;
+                        await addDoc(getCallsCollection(), callData);
+                    }
+                }
+            }, (err) => console.error("Error listening to calls:", err));
+        }
+
+        window.toggleTheme = function() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateChartsTheme();
+        };
+
+        window.renderFamilyTabs = function() {
+            const container = document.getElementById('familyTabsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            familyGroups.forEach(family => {
+                const isActive = family === activeFamily;
+                const btn = document.createElement('button');
+                btn.onclick = () => switchFamilyTab(family);
+                btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 shrink-0 ${
+                    isActive 
+                        ? 'bg-presencia-600 text-white shadow-sm shadow-presencia-600/30 ring-2 ring-presencia-500' 
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700/80 dark:text-slate-300 dark:hover:bg-slate-700'
+                }`;
+                btn.innerHTML = `<i class="fa-solid fa-people-roof text-xs"></i> <span>${escapeHtml(family)}</span>`;
+                container.appendChild(btn);
+            });
+
+            document.getElementById('activeFamilyBadge').textContent = `Hoja: ${activeFamily}`;
+            document.getElementById('printFamilyTitle').textContent = activeFamily;
+        };
+
+        window.switchFamilyTab = function(family) {
+            activeFamily = family;
+            renderFamilyTabs();
+            applyFilters();
+            showToast(`Cambiado a la hoja: ${family}`, 'info');
+        };
+
+        window.openNewFamilyModal = function() {
+            document.getElementById('newFamilyModal').classList.remove('hidden');
+            document.getElementById('newFamilyForm').reset();
+            document.getElementById('newFamilyNameInput').focus();
+        };
+
+        window.closeNewFamilyModal = function() {
+            document.getElementById('newFamilyModal').classList.add('hidden');
+        };
+
+        window.handleSaveNewFamily = async function(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('newFamilyNameInput');
+            const trimmed = nameInput.value.trim();
+            if (!trimmed) return;
+
+            if (!familyGroups.includes(trimmed)) {
+                familyGroups.push(trimmed);
+                if (!disciplesStore[trimmed]) {
+                    disciplesStore[trimmed] = [];
+                }
+                activeFamily = trimmed;
+
+                if (db && currentUser) {
+                    const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'family_groups');
+                    await setDoc(configDocRef, { list: familyGroups });
+                }
+
+                renderFamilyTabs();
+                populateFamilySelect();
+                applyFilters();
+                closeNewFamilyModal();
+                showToast(`Nueva hoja "${trimmed}" creada y sincronizada`, 'success');
+            } else {
+                switchFamilyTab(trimmed);
+                closeNewFamilyModal();
+            }
+        };
+
+        window.populateFamilySelect = function() {
+            const select = document.getElementById('familiaSelectInput');
+            const selectDiscipleFamily = document.getElementById('discipleFamilyInput');
+            if (!select || !selectDiscipleFamily) return;
+            
+            select.innerHTML = '';
+            selectDiscipleFamily.innerHTML = '';
+
+            familyGroups.forEach(fam => {
+                const opt1 = document.createElement('option');
+                opt1.value = fam;
+                opt1.textContent = fam;
+                if (fam === activeFamily) opt1.selected = true;
+                select.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = fam;
+                opt2.textContent = fam;
+                if (fam === activeFamily) opt2.selected = true;
+                selectDiscipleFamily.appendChild(opt2);
+            });
+
+            onFamilySelectChange(activeFamily);
+        };
+
+        window.onFamilySelectChange = function(fam) {
+            const dropdown = document.getElementById('discipleDropdown');
+            if (!dropdown) return;
+            dropdown.innerHTML = '<option value="">-- Seleccionar discípulo precargado --</option>';
+
+            const list = disciplesStore[fam] || [];
+            list.forEach((d, idx) => {
+                const fullName = `${d.nombre} ${d.apellido}`.trim();
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `${fullName} (${d.celular})`;
+                dropdown.appendChild(opt);
+            });
+
+            const customOpt = document.createElement('option');
+            customOpt.value = "CUSTOM";
+            customOpt.textContent = "+ Escribir otro nombre manualmente";
+            dropdown.appendChild(customOpt);
+        };
+
+        window.onDiscipleDropdownChange = function(val) {
+            const fam = document.getElementById('familiaSelectInput').value;
+            const list = disciplesStore[fam] || [];
+            
+            if (val !== "" && val !== "CUSTOM" && list[val]) {
+                const selected = list[val];
+                document.getElementById('clienteInput').value = `${selected.nombre} ${selected.apellido}`.trim();
+                document.getElementById('telefonoInput').value = selected.celular;
+            } else if (val === "CUSTOM") {
+                document.getElementById('clienteInput').value = "";
+                document.getElementById('telefonoInput').value = "";
+                document.getElementById('clienteInput').focus();
+            }
+        };
+
+        window.openNewDiscipleModal = function() {
+            populateFamilySelect();
+            document.getElementById('newDiscipleModal').classList.remove('hidden');
+            document.getElementById('newDiscipleForm').reset();
+            document.getElementById('discipleFamilyInput').value = activeFamily;
+        };
+
+        window.closeNewDiscipleModal = function() {
+            document.getElementById('newDiscipleModal').classList.add('hidden');
+        };
+
+        window.handleSaveNewDisciple = async function(event) {
+            event.preventDefault();
+            const fam = document.getElementById('discipleFamilyInput').value;
+            const nombre = document.getElementById('discipleNombreInput').value.trim();
+            const apellido = document.getElementById('discipleApellidoInput').value.trim();
+            const celular = document.getElementById('discipleCelularInput').value.trim();
+
+            if (db && currentUser) {
+                await addDoc(getDisciplesCollection(), {
+                    familia: fam,
+                    nombre,
+                    apellido,
+                    celular,
+                    createdAt: new Date().toISOString()
+                });
+            } else {
+                if (!disciplesStore[fam]) disciplesStore[fam] = [];
+                disciplesStore[fam].push({ nombre, apellido, celular });
+            }
+
+            closeNewDiscipleModal();
+            showToast(`Discípulo ${nombre} ${apellido} guardado en la nube`, 'success');
+
+            onFamilySelectChange(fam);
+            document.getElementById('clienteInput').value = `${nombre} ${apellido}`;
+            document.getElementById('telefonoInput').value = celular;
+        };
+
+        window.showToast = function(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = message;
+            
+            if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-cloud-check text-emerald-400 dark:text-emerald-500 text-lg';
+            } else if (type === 'info') {
+                toastIcon.className = 'fa-solid fa-circle-info text-sky-400 dark:text-sky-500 text-lg';
+            } else if (type === 'danger') {
+                toastIcon.className = 'fa-solid fa-triangle-exclamation text-rose-400 dark:text-rose-500 text-lg';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        };
+
+        window.applyFilters = function() {
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const status = document.getElementById('filterStatus').value;
+            const motivo = document.getElementById('filterMotivo').value;
+            const date = document.getElementById('filterDate').value;
+
+            filteredCalls = calls.filter(call => {
+                const matchesFamily = (call.familia || 'Familia Mejía') === activeFamily;
+                
+                const matchesSearch = (call.cliente || '').toLowerCase().includes(search) ||
+                                      (call.telefono || '').toLowerCase().includes(search) ||
+                                      (call.oracion || '').toLowerCase().includes(search) ||
+                                      (call.notas || '').toLowerCase().includes(search);
+                
+                const matchesStatus = status === 'ALL' || call.estado === status;
+                const matchesMotivo = motivo === 'ALL' || call.motivo === motivo;
+                const matchesDate = !date || (call.fecha && call.fecha.startsWith(date));
+
+                return matchesFamily && matchesSearch && matchesStatus && matchesMotivo && matchesDate;
+            });
+
+            sortData();
+            currentPage = 1;
+            renderTable();
+            updateKPIs();
+            renderCharts();
+        };
+
+        window.resetFilters = function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterStatus').value = 'ALL';
+            document.getElementById('filterMotivo').value = 'ALL';
+            document.getElementById('filterDate').value = '';
+            applyFilters();
+            showToast('Filtros restablecidos', 'info');
+        };
+
+        window.sortTable = function(field) {
+            if (currentSortField === field) {
+                currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSortField = field;
+                currentSortDirection = 'asc';
+            }
+            sortData();
+            renderTable();
+        };
+
+        function sortData() {
+            filteredCalls.sort((a, b) => {
+                let valA = a[currentSortField] || '';
+                let valB = b[currentSortField] || '';
+
+                if (valA < valB) return currentSortDirection === 'asc' ? -1 : 1;
+                if (valA > valB) return currentSortDirection === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+
+            document.getElementById('recordCountBadge').textContent = `${filteredCalls.length} registros en esta hoja`;
+
+            if (filteredCalls.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const pageCalls = filteredCalls.slice(startIndex, endIndex);
+
+            pageCalls.forEach(call => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-700/40 transition duration-150';
+
+                let statusBadge = '';
+                switch (call.estado) {
+                    case 'Contactado':
+                        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 rounded-full border border-emerald-200 dark:border-emerald-800"><i class="fa-solid fa-user-check text-xs mr-1"></i>Contactado</span>`;
+                        break;
+                    case 'Pendiente':
+                        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 rounded-full border border-amber-200 dark:border-amber-800"><i class="fa-solid fa-clock text-xs mr-1"></i>Pendiente</span>`;
+                        break;
+                    case 'No Contestó':
+                        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 rounded-full border border-rose-200 dark:border-rose-800"><i class="fa-solid fa-phone-slash text-xs mr-1"></i>No Contestó</span>`;
+                        break;
+                    case 'WhatsApp Enviado':
+                        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-950/80 dark:text-teal-300 rounded-full border border-teal-200 dark:border-teal-800"><i class="fa-brands fa-whatsapp text-xs mr-1"></i>WhatsApp</span>`;
+                        break;
+                    case 'Apoyo Pastoral':
+                        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300 rounded-full border border-purple-200 dark:border-purple-800"><i class="fa-solid fa-hands-holding-child text-xs mr-1"></i>Apoyo Pastoral</span>`;
+                        break;
+                    default:
+                        statusBadge = `<span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-600">${call.estado}</span>`;
+                }
+
+                const callDate = new Date(call.fecha);
+                const formattedDate = isNaN(callDate) ? call.fecha : callDate.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) + ' ' + callDate.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+                const cleanPhone = (call.telefono || '').replace(/\D/g, '');
+                const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hola ${call.cliente}, Dios te bendiga. Te saludo de tu grupo de conexión de El Lugar de Su Presencia.`)}` : '#';
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-medium whitespace-nowrap text-slate-700 dark:text-slate-300">${formattedDate}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">${escapeHtml(call.cliente)}</td>
+                    <td class="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                            <a href="tel:${call.telefono}" class="hover:text-presencia-600 dark:hover:text-presencia-400 font-medium">
+                                <i class="fa-solid fa-phone text-xs text-slate-400 mr-1"></i>${escapeHtml(call.telefono)}
+                            </a>
+                            ${cleanPhone ? `<a href="${waUrl}" target="_blank" title="Enviar WhatsApp" class="text-emerald-600 dark:text-emerald-400 hover:scale-110 transition"><i class="fa-brands fa-whatsapp text-base"></i></a>` : ''}
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 text-slate-700 dark:text-slate-300 font-medium">${escapeHtml(call.motivo)}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">${statusBadge}</td>
+                    <td class="py-3 px-4 max-w-xs">
+                        ${call.oracion ? `<p class="text-xs font-semibold text-faith-700 dark:text-faith-300 truncate"><i class="fa-solid fa-hands-praying mr-1"></i>${escapeHtml(call.oracion)}</p>` : ''}
+                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(call.notas || 'Sin notas adicionales')}</p>
+                    </td>
+                    <td class="py-3 px-4 whitespace-nowrap text-center text-xs font-semibold text-amber-600 dark:text-amber-400">${call.proximoSeguimiento || '-'}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap space-x-1 no-print">
+                        <button onclick="viewDetail('${call.id}')" title="Ver Detalles" class="p-1.5 text-slate-500 hover:text-presencia-600 dark:text-slate-400 dark:hover:text-presencia-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <button onclick="editCall('${call.id}')" title="Editar" class="p-1.5 text-slate-500 hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button onclick="confirmDeleteCall('${call.id}')" title="Eliminar" class="p-1.5 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const totalPages = Math.ceil(filteredCalls.length / rowsPerPage) || 1;
+            document.getElementById('pageIndicator').textContent = `Pág. ${currentPage} de ${totalPages}`;
+            document.getElementById('paginationInfo').textContent = `Mostrando ${filteredCalls.length > 0 ? startIndex + 1 : 0} a ${Math.min(endIndex, filteredCalls.length)} de ${filteredCalls.length} registros`;
+
+            document.getElementById('btnPrevPage').disabled = currentPage === 1;
+            document.getElementById('btnNextPage').disabled = currentPage === totalPages;
+        }
+
+        window.changePage = function(direction) {
+            const totalPages = Math.ceil(filteredCalls.length / rowsPerPage) || 1;
+            currentPage += direction;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            renderTable();
+        };
+
+        function updateKPIs() {
+            const activeFamilyCalls = calls.filter(c => (c.familia || 'Familia Mejía') === activeFamily);
+            const total = activeFamilyCalls.length;
+            const contactados = activeFamilyCalls.filter(c => c.estado === 'Contactado' || c.estado === 'WhatsApp Enviado').length;
+            const pendientes = activeFamilyCalls.filter(c => c.estado === 'Pendiente' || c.estado === 'No Contestó').length;
+            const oraciones = activeFamilyCalls.filter(c => c.oracion && c.oracion.trim() !== '').length;
+            const efectividad = total > 0 ? Math.round((contactados / total) * 100) : 0;
+
+            document.getElementById('kpiTotal').textContent = total;
+            document.getElementById('kpiExitosas').textContent = contactados;
+            document.getElementById('kpiPendientes').textContent = pendientes;
+            document.getElementById('kpiOracion').textContent = oraciones;
+            document.getElementById('kpiEfectividad').textContent = `${efectividad}%`;
+        }
+
+        function initCharts() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+
+            const ctxMotivo = document.getElementById('motivoChart').getContext('2d');
+            motivoChartInstance = new Chart(ctxMotivo, {
+                type: 'bar',
+                data: {
+                    labels: ['Seguimiento', 'Oración', 'Invitación', 'Consolidación', 'Asistencia'],
+                    datasets: [{
+                        label: 'Llamadas por Motivo',
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: '#0284c7',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: textColor }, grid: { display: false } },
+                        y: { ticks: { color: textColor, stepSize: 1 }, grid: { color: isDark ? '#334155' : '#e2e8f0' } }
+                    }
+                }
+            });
+
+            const ctxStatus = document.getElementById('statusChart').getContext('2d');
+            statusChartInstance = new Chart(ctxStatus, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Contactado', 'Pendiente', 'No Contestó', 'WhatsApp', 'Apoyo Pastoral'],
+                    datasets: [{
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: ['#10b981', '#f59e0b', '#f43f5e', '#14b8a6', '#8b5cf6']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, padding: 12 } }
+                    }
+                }
+            });
+        }
+
+        function renderCharts() {
+            if (!motivoChartInstance || !statusChartInstance) return;
+
+            const activeFamilyCalls = calls.filter(c => (c.familia || 'Familia Mejía') === activeFamily);
+
+            const motivosMap = {
+                'Seguimiento Semanal': 0,
+                'Petición de Oración': 0,
+                'Invitación a Iglesia / Evento': 0,
+                'Consolidación': 0,
+                'Chequeo de Asistencia': 0
+            };
+
+            activeFamilyCalls.forEach(c => {
+                if (motivosMap.hasOwnProperty(c.motivo)) {
+                    motivosMap[c.motivo]++;
+                }
+            });
+            motivoChartInstance.data.datasets[0].data = Object.values(motivosMap);
+            motivoChartInstance.update();
+
+            const statusCounts = {
+                'Contactado': 0,
+                'Pendiente': 0,
+                'No Contestó': 0,
+                'WhatsApp Enviado': 0,
+                'Apoyo Pastoral': 0
+            };
+            activeFamilyCalls.forEach(c => {
+                if (statusCounts.hasOwnProperty(c.estado)) {
+                    statusCounts[c.estado]++;
+                } else {
+                    statusCounts['Contactado']++;
+                }
+            });
+            statusChartInstance.data.datasets[0].data = Object.values(statusCounts);
+            statusChartInstance.update();
+        }
+
+        function updateChartsTheme() {
+            if (motivoChartInstance && statusChartInstance) {
+                motivoChartInstance.destroy();
+                statusChartInstance.destroy();
+                initCharts();
+                renderCharts();
+            }
+        }
+
+        window.openModal = function(isEdit = false) {
+            populateFamilySelect();
+            document.getElementById('callModal').classList.remove('hidden');
+            if (!isEdit) {
+                document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-phone-plus text-presencia-600"></i><span>Registrar Llamada Pastoral</span>`;
+                document.getElementById('callForm').reset();
+                document.getElementById('callId').value = '';
+                document.getElementById('familiaSelectInput').value = activeFamily;
+                onFamilySelectChange(activeFamily);
+
+                const now = new Date();
+                const nowIso = new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().slice(0, 16);
+                document.getElementById('fechaInput').value = nowIso;
+            }
+        };
+
+        window.closeModal = function() {
+            document.getElementById('callModal').classList.add('hidden');
+        };
+
+        window.handleFormSubmit = async function(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('callId').value;
+            const familia = document.getElementById('familiaSelectInput').value || activeFamily;
+            const cliente = document.getElementById('clienteInput').value.trim();
+            const telefono = document.getElementById('telefonoInput').value.trim();
+            const motivo = document.getElementById('motivoInput').value;
+            const estado = document.getElementById('estadoInput').value;
+            const fecha = document.getElementById('fechaInput').value;
+            const proximoSeguimiento = document.getElementById('proximoSeguimientoInput').value;
+            const oracion = document.getElementById('oracionInput').value.trim();
+            const notas = document.getElementById('notasInput').value.trim();
+
+            const callPayload = {
+                familia,
+                cliente,
+                telefono,
+                motivo,
+                estado,
+                fecha,
+                proximoSeguimiento,
+                oracion,
+                notas,
+                updatedAt: new Date().toISOString()
+            };
+
+            if (db && currentUser) {
+                if (id) {
+                    const callDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'calls', id);
+                    await updateDoc(callDocRef, callPayload);
+                    showToast('Llamada actualizada y sincronizada', 'success');
+                } else {
+                    await addDoc(getCallsCollection(), callPayload);
+                    showToast('Llamada guardada en la nube', 'success');
+                }
+            } else {
+                if (id) {
+                    const idx = calls.findIndex(c => c.id === id);
+                    if (idx !== -1) calls[idx] = { id, ...callPayload };
+                } else {
+                    calls.unshift({ id: Date.now().toString(), ...callPayload });
+                }
+                applyFilters();
+            }
+
+            closeModal();
+        };
+
+        window.editCall = function(id) {
+            const call = calls.find(c => c.id === id);
+            if (!call) return;
+
+            populateFamilySelect();
+            document.getElementById('callId').value = call.id;
+            document.getElementById('familiaSelectInput').value = call.familia || activeFamily;
+            onFamilySelectChange(call.familia || activeFamily);
+            
+            document.getElementById('clienteInput').value = call.cliente;
+            document.getElementById('telefonoInput').value = call.telefono;
+            document.getElementById('motivoInput').value = call.motivo;
+            document.getElementById('estadoInput').value = call.estado;
+            document.getElementById('fechaInput').value = call.fecha;
+            document.getElementById('proximoSeguimientoInput').value = call.proximoSeguimiento || '';
+            document.getElementById('oracionInput').value = call.oracion || '';
+            document.getElementById('notasInput').value = call.notas || '';
+
+            document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-500"></i><span>Editar Registro Pastoral</span>`;
+            openModal(true);
+        };
+
+        window.confirmDeleteCall = function(id) {
+            const call = calls.find(c => c.id === id);
+            const name = call ? call.cliente : 'este registro';
+            
+            document.getElementById('confirmModalTitle').textContent = `¿Eliminar llamada de ${name}?`;
+            document.getElementById('confirmModalMessage').textContent = `Se removerá permanentemente de la nube este registro de llamada de la ${call?.familia || activeFamily}.`;
+            
+            onConfirmAction = async () => {
+                if (db && currentUser) {
+                    const callDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'calls', id);
+                    await deleteDoc(callDocRef);
+                } else {
+                    calls = calls.filter(c => c.id !== id);
+                    applyFilters();
+                }
+                showToast('Registro eliminado de la nube', 'danger');
+            };
+
+            document.getElementById('confirmModal').classList.remove('hidden');
+        };
+
+        window.closeConfirmModal = function(confirmed) {
+            document.getElementById('confirmModal').classList.add('hidden');
+            if (confirmed && onConfirmAction) {
+                onConfirmAction();
+            }
+            onConfirmAction = null;
+        };
+
+        window.viewDetail = function(id) {
+            const call = calls.find(c => c.id === id);
+            if (!call) return;
+
+            document.getElementById('detailCliente').textContent = call.cliente;
+            document.getElementById('detailFamiliaTag').textContent = call.familia || 'Familia Mejía';
+            
+            const cleanPhone = (call.telefono || '').replace(/\D/g, '');
+            const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}` : '#';
+            document.getElementById('detailTelefono').innerHTML = `
+                <span>${call.telefono}</span>
+                ${cleanPhone ? `<a href="${waUrl}" target="_blank" class="text-emerald-600 dark:text-emerald-400 text-xs font-semibold underline flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i> Chat WhatsApp</a>` : ''}
+            `;
+            
+            const callDate = new Date(call.fecha);
+            document.getElementById('detailFecha').textContent = isNaN(callDate) ? call.fecha : callDate.toLocaleString('es-ES');
+            document.getElementById('detailMotivo').textContent = call.motivo;
+            document.getElementById('detailProximo').textContent = call.proximoSeguimiento || 'Sin programar';
+            
+            if (call.oracion && call.oracion.trim() !== '') {
+                document.getElementById('detailOracionContainer').classList.remove('hidden');
+                document.getElementById('detailOracion').textContent = `"${call.oracion}"`;
+            } else {
+                document.getElementById('detailOracionContainer').classList.add('hidden');
+            }
+
+            document.getElementById('detailNotas').textContent = call.notas || 'Sin sucesos registrados.';
+
+            const badge = document.getElementById('detailStatusBadge');
+            badge.textContent = call.estado;
+            badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide ';
+            if (call.estado === 'Contactado') badge.className += 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+            else if (call.estado === 'Pendiente') badge.className += 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+            else if (call.estado === 'Apoyo Pastoral') badge.className += 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300';
+            else badge.className += 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300';
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        };
+
+        window.closeDetailModal = function() {
+            document.getElementById('detailModal').classList.add('hidden');
+        };
+
+        window.exportToPDF = function() {
+            document.getElementById('printDateGenerated').textContent = `Generado el: ${new Date().toLocaleDateString('es-ES')} ${new Date().toLocaleTimeString('es-ES')}`;
+            
+            const element = document.getElementById('printableArea');
+            const opt = {
+                margin:       [0.4, 0.4, 0.4, 0.4],
+                filename:     `Reporte_Grupo_Conexion_${activeFamily.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
+            };
+
+            showToast('Generando reporte PDF para tu líder...', 'info');
+            html2pdf().set(opt).from(element).save().then(() => {
+                showToast('Reporte PDF descargado exitosamente', 'success');
+            }).catch(err => {
+                console.error(err);
+                window.print();
+            });
+        };
+
+        window.exportToCSV = function() {
+            const familyCalls = calls.filter(c => (c.familia || 'Familia Mejía') === activeFamily);
+            if (familyCalls.length === 0) {
+                showToast('No hay llamadas en esta hoja para exportar', 'info');
+                return;
+            }
+
+            const headers = ['HojaGrupo', 'Discípulo', 'Teléfono', 'Motivo', 'Estado', 'FechaHora', 'ProximoSeguimiento', 'PeticionOracion', 'SucesosLlamada'];
+            const rows = familyCalls.map(c => [
+                `"${(c.familia || activeFamily).replace(/"/g, '""')}"`,
+                `"${(c.cliente || '').replace(/"/g, '""')}"`,
+                `"${(c.telefono || '').replace(/"/g, '""')}"`,
+                `"${(c.motivo || '').replace(/"/g, '""')}"`,
+                `"${(c.estado || '').replace(/"/g, '""')}"`,
+                c.fecha,
+                c.proximoSeguimiento || '',
+                `"${(c.oracion || '').replace(/"/g, '""')}"`,
+                `"${(c.notas || '').replace(/"/g, '""')}"`
+            ]);
+
+            const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `Grupo_Conexion_${activeFamily.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Excel CSV exportado exitosamente', 'success');
+        };
+
+        window.importCSV = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const text = e.target.result;
+                const lines = text.split('\n');
+                if (lines.length < 2) return;
+
+                let importedCount = 0;
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    if (!line) continue;
+                    
+                    const cols = line.split(',').map(col => col.replace(/^"(.*)"$/, '$1').trim());
+                    if (cols.length >= 5) {
+                        const importedFam = cols[0] || activeFamily;
+                        if (!familyGroups.includes(importedFam)) {
+                            familyGroups.push(importedFam);
+                        }
+                        
+                        const newCallData = {
+                            familia: importedFam,
+                            cliente: cols[1] || 'Discípulo Importado',
+                            telefono: cols[2] || '',
+                            motivo: cols[3] || 'Seguimiento Semanal',
+                            estado: cols[4] || 'Contactado',
+                            fecha: cols[5] || new Date().toISOString().slice(0, 16),
+                            proximoSeguimiento: cols[6] || '',
+                            oracion: cols[7] || '',
+                            notas: cols[8] || ''
+                        };
+
+                        if (db && currentUser) {
+                            await addDoc(getCallsCollection(), newCallData);
+                        } else {
+                            calls.unshift({ id: Date.now().toString() + i, ...newCallData });
+                        }
+                        importedCount++;
+                    }
+                }
+
+                if (db && currentUser) {
+                    const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'family_groups');
+                    await setDoc(configDocRef, { list: familyGroups });
+                }
+
+                renderFamilyTabs();
+                populateFamilySelect();
+                applyFilters();
+                showToast(`Se importaron y sincronizaron ${importedCount} registros`, 'success');
+            };
+            reader.readAsText(file);
+        };
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Run application on start
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeAppWithCloud();
+        });
+    </script>
+</body>
+</html>
