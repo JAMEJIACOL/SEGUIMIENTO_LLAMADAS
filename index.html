@@ -34,18 +34,14 @@
         }
     </script>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Chart.js -->
+    <!-- Chart.js & html2pdf -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- html2pdf for PDF export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
@@ -81,23 +77,28 @@
                             <h1 class="font-bold text-sm sm:text-base md:text-lg leading-snug text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
                                 <span class="truncate">GRUPO DE CONEXIÓN WILSON Y SANDRA</span>
                                 <span class="text-[10px] sm:text-xs font-normal px-2 py-0.5 rounded-full bg-presencia-50 text-presencia-700 dark:bg-presencia-950 dark:text-presencia-300 border border-presencia-200 dark:border-presencia-800 shrink-0">Su Presencia</span>
-                                <!-- Status Badge -->
-                                <span id="saveStatusBadge" class="inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                    <span>Guardado automático</span>
+                                <!-- Drive Status Badge -->
+                                <span id="syncBadge" class="inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                                    <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    <span id="syncText">Sincronizado con Drive</span>
                                 </span>
                             </h1>
                             <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Control y registro de llamadas de discipulado</p>
                         </div>
                     </div>
 
-                    <!-- Header Actions (Optimized for Mobile Touch) -->
+                    <!-- Header Actions -->
                     <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full md:w-auto overflow-x-auto custom-scrollbar pb-1 md:pb-0">
                         <button id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg border border-slate-200 dark:border-slate-700 transition shrink-0">
                             <i class="fa-solid fa-moon dark:hidden text-sm"></i>
                             <i class="fa-solid fa-sun hidden dark:inline text-sm"></i>
                         </button>
                         
+                        <button onclick="fetchFromCloud(true)" title="Recargar datos de Drive" class="inline-flex items-center space-x-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition shrink-0">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span class="hidden sm:inline">Actualizar</span>
+                        </button>
+
                         <button onclick="exportToPDF()" title="Exportar Reporte PDF para tu Líder" class="inline-flex items-center space-x-1 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium hover:bg-rose-100 dark:hover:bg-rose-900/50 transition shrink-0">
                             <i class="fa-solid fa-file-pdf"></i>
                             <span>PDF</span>
@@ -106,11 +107,6 @@
                         <button onclick="exportToCSV()" title="Exportar archivo CSV / Excel" class="inline-flex items-center space-x-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition shrink-0">
                             <i class="fa-solid fa-file-excel"></i>
                             <span class="hidden xs:inline">Excel</span>
-                        </button>
-
-                        <button onclick="exportBackupJSON()" title="Descargar Copia de Seguridad completa" class="inline-flex items-center space-x-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition shrink-0">
-                            <i class="fa-solid fa-download"></i>
-                            <span class="hidden sm:inline">Respaldo</span>
                         </button>
 
                         <button onclick="openNewDiscipleModal()" class="inline-flex items-center space-x-1 bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium shadow-md transition active:scale-95 shrink-0">
@@ -290,11 +286,6 @@
                             <button onclick="resetFilters()" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 underline py-1">
                                 Restablecer
                             </button>
-                            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 shrink-0">
-                                <i class="fa-solid fa-file-import"></i>
-                                <span>Restaurar Respaldo</span>
-                                <input type="file" id="backupFileInput" accept=".json,.csv" class="hidden" onchange="importBackupFile(event)">
-                            </label>
                         </div>
                     </div>
 
@@ -381,7 +372,7 @@
         </main>
     </div>
 
-    <!-- Modal for Adding / Editing Pastoral Call -->
+    <!-- Modals (Call, Disciple, Family, Detail, Confirm) -->
     <div id="callModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 no-print">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto max-h-[92vh] flex flex-col">
             <div class="px-5 py-3.5 bg-presencia-50/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center shrink-0">
@@ -477,7 +468,7 @@
         </div>
     </div>
 
-    <!-- Modal for Adding New Disciple Directly to a Family -->
+    <!-- Modal for Adding New Disciple -->
     <div id="newDiscipleModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 no-print">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto max-h-[90vh] flex flex-col">
             <div class="px-5 py-3.5 bg-amber-500 text-white flex justify-between items-center shrink-0">
@@ -515,7 +506,7 @@
         </div>
     </div>
 
-    <!-- Modal for Adding New Family / Sheet -->
+    <!-- Modal for Adding New Family -->
     <div id="newFamilyModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 no-print">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto flex flex-col">
             <div class="px-5 py-3.5 bg-presencia-600 text-white flex justify-between items-center shrink-0">
@@ -550,13 +541,11 @@
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
-                
                 <div>
                     <span id="detailFamiliaTag" class="text-xs font-medium bg-presencia-50 text-presencia-700 dark:bg-presencia-950 dark:text-presencia-300 border border-presencia-200 dark:border-presencia-800 px-2 py-0.5 rounded-full"></span>
                     <h3 id="detailCliente" class="text-xl font-bold text-slate-900 dark:text-white mt-1"></h3>
                     <p id="detailTelefono" class="text-sm font-medium text-presencia-600 dark:text-presencia-400 mt-0.5 flex items-center gap-2"></p>
                 </div>
-                
                 <div class="border-t border-b border-slate-200 dark:border-slate-700 py-3 space-y-2 text-sm">
                     <div class="flex justify-between">
                         <span class="text-slate-500 dark:text-slate-400">Fecha y Hora:</span>
@@ -571,8 +560,6 @@
                         <span id="detailProximo" class="font-semibold text-amber-600 dark:text-amber-400"></span>
                     </div>
                 </div>
-
-                <!-- Prayer Request Highlight -->
                 <div id="detailOracionContainer" class="bg-purple-50 dark:bg-purple-950/40 p-3 rounded-xl border border-purple-200 dark:border-purple-800/60">
                     <p class="text-xs font-bold uppercase tracking-wider text-faith-700 dark:text-faith-300 flex items-center gap-1.5 mb-1">
                         <i class="fa-solid fa-hands-praying"></i>
@@ -580,12 +567,10 @@
                     </p>
                     <p id="detailOracion" class="text-sm text-slate-800 dark:text-slate-200 italic"></p>
                 </div>
-
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Sucesos / Notas de la Llamada:</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Sucesos / Notas:</p>
                     <p id="detailNotas" class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700 italic min-h-[60px]"></p>
                 </div>
-
                 <div class="flex justify-end space-x-2 pt-2">
                     <button onclick="closeDetailModal()" class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 py-2 rounded-lg text-sm font-medium transition">Cerrar</button>
                 </div>
@@ -616,14 +601,16 @@
         <span id="toastMessage" class="text-sm font-medium"></span>
     </div>
 
-    <!-- App Engine & Local/Cloud Storage -->
+    <!-- App Engine & Google Sheets Drive Sync -->
     <script>
-        // Storage keys
-        const STORAGE_KEY_CALLS = 'presencia_calls_data_v2';
-        const STORAGE_KEY_FAMILIES = 'presencia_families_data_v2';
-        const STORAGE_KEY_DISCIPLES = 'presencia_disciples_data_v2';
+        // URL de tu Google Apps Script
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEbEic0fRTTr4TNP6cNf2CiusXIF_8woADaweQkeYEPoPM2j3e4fU8K_VE7f7Fn7ik/exec";
 
-        const defaultMasterDisciples = {
+        // Initial default state
+        let familyGroups = ['Familia Mejía', 'Familia Chimbí', 'Familia Reyes'];
+        let activeFamily = 'Familia Mejía';
+        let calls = [];
+        let disciplesStore = {
             'Familia Mejía': [
                 { nombre: 'Camilo Andres', apellido: 'fonseca Corredor', celular: '3188571703' },
                 { nombre: 'Diana Carolina', apellido: 'chacon Arenas', celular: '3208373014' },
@@ -651,133 +638,90 @@
             'Familia Reyes': []
         };
 
-        const defaultInitialCalls = [
-            {
-                id: 'm1',
-                familia: 'Familia Mejía',
-                cliente: 'Camilo Andres fonseca Corredor',
-                telefono: '3188571703',
-                motivo: 'Seguimiento Semanal',
-                fecha: '2026-08-29T10:00',
-                estado: 'Contactado',
-                oracion: 'Por salud financiera y paz en su hogar',
-                proximoSeguimiento: '2026-09-05',
-                notas: 'Confirmó que asistirá con su esposa al culto el fin de semana en Su Presencia.'
-            },
-            {
-                id: 'm2',
-                familia: 'Familia Mejía',
-                cliente: 'Diana Carolina chacon Arenas',
-                telefono: '3208373014',
-                motivo: 'Petición de Oración',
-                fecha: '2026-08-29T11:30',
-                estado: 'Contactado',
-                oracion: 'Entrevista de trabajo este jueves',
-                proximoSeguimiento: '2026-09-03',
-                notas: 'Le compartí palabra de fortaleza. Orando en el grupo por la vacante laboral.'
-            },
-            {
-                id: 'm3',
-                familia: 'Familia Mejía',
-                cliente: 'Oscar Orlando Gomez Rodriguez',
-                telefono: '3203338580',
-                motivo: 'Invitación a Iglesia / Evento',
-                fecha: '2026-08-30T15:00',
-                estado: 'Pendiente',
-                oracion: 'Por trabajo y dirección espiritual',
-                proximoSeguimiento: '2026-09-01',
-                notas: 'Estaba ocupado en su trabajo. Me pidió llamarlo el martes en la tarde.'
-            },
-            {
-                id: 'c1',
-                familia: 'Familia Chimbí',
-                cliente: 'Mario Torres',
-                telefono: '3015224577',
-                motivo: 'Seguimiento Semanal',
-                fecha: '2026-08-29T14:00',
-                estado: 'Contactado',
-                oracion: 'Por sanidad de su familia',
-                proximoSeguimiento: '2026-09-05',
-                notas: 'Muy animado con el grupo de conexión. Confirmó asistencia.'
-            },
-            {
-                id: 'c2',
-                familia: 'Familia Chimbí',
-                cliente: 'Constanza Florez',
-                telefono: '3012239280',
-                motivo: 'Chequeo de Asistencia',
-                fecha: '2026-08-30T11:00',
-                estado: 'WhatsApp Enviado',
-                oracion: 'Por su emprendimiento',
-                proximoSeguimiento: '2026-09-02',
-                notas: 'Confirmó recibimiento de la información de la reunión.'
-            }
-        ];
-
-        // State variables
-        let familyGroups = ['Familia Mejía', 'Familia Chimbí', 'Familia Reyes'];
-        let activeFamily = 'Familia Mejía';
-        let calls = [];
-        let disciplesStore = {};
         let filteredCalls = [];
         let currentPage = 1;
         const rowsPerPage = 6;
         let currentSortField = 'fecha';
         let currentSortDirection = 'desc';
 
-        // Chart instances
         let motivoChartInstance = null;
         let statusChartInstance = null;
         let onConfirmAction = null;
 
-        // Initialize App
         function initApp() {
             loadTheme();
-            loadPersistentData();
             initCharts();
             renderFamilyTabs();
             populateFamilySelect();
-            applyFilters();
+            
+            // Cargar datos en vivo de Google Drive
+            fetchFromCloud();
         }
 
-        // Persistence in localStorage
-        function loadPersistentData() {
+        async function fetchFromCloud(showFeedback = false) {
+            setSyncStatus('syncing', 'Sincronizando con Drive...');
+
             try {
-                const storedFamilies = localStorage.getItem(STORAGE_KEY_FAMILIES);
-                if (storedFamilies) {
-                    familyGroups = JSON.parse(storedFamilies);
+                const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=getData`);
+                const data = await response.json();
+                
+                if (data) {
+                    if (data.families && data.families.length > 0) familyGroups = data.families;
+                    if (data.disciples && Object.keys(data.disciples).length > 0) disciplesStore = data.disciples;
+                    if (data.calls && data.calls.length > 0) calls = data.calls;
+                    
+                    renderFamilyTabs();
+                    populateFamilySelect();
+                    applyFilters();
+                    setSyncStatus('success', 'Conectado a Drive');
+                    if (showFeedback) showToast('Datos actualizados desde Google Drive', 'success');
                 }
-
-                const storedDisciples = localStorage.getItem(STORAGE_KEY_DISCIPLES);
-                if (storedDisciples) {
-                    disciplesStore = JSON.parse(storedDisciples);
-                } else {
-                    disciplesStore = JSON.parse(JSON.stringify(defaultMasterDisciples));
-                    savePersistentData();
-                }
-
-                const storedCalls = localStorage.getItem(STORAGE_KEY_CALLS);
-                if (storedCalls) {
-                    calls = JSON.parse(storedCalls);
-                } else {
-                    calls = [...defaultInitialCalls];
-                    savePersistentData();
-                }
-            } catch (e) {
-                console.error("Error loading localStorage", e);
-                familyGroups = ['Familia Mejía', 'Familia Chimbí', 'Familia Reyes'];
-                disciplesStore = JSON.parse(JSON.stringify(defaultMasterDisciples));
-                calls = [...defaultInitialCalls];
+            } catch(e) {
+                console.error("Error fetching from Drive", e);
+                setSyncStatus('error', 'Error de conexión');
+                applyFilters();
             }
         }
 
-        function savePersistentData() {
+        async function syncToCloud() {
+            setSyncStatus('syncing', 'Guardando en Drive...');
+
             try {
-                localStorage.setItem(STORAGE_KEY_FAMILIES, JSON.stringify(familyGroups));
-                localStorage.setItem(STORAGE_KEY_DISCIPLES, JSON.stringify(disciplesStore));
-                localStorage.setItem(STORAGE_KEY_CALLS, JSON.stringify(calls));
-            } catch (e) {
-                console.error("Error saving to localStorage", e);
+                const payload = {
+                    families: familyGroups,
+                    disciples: disciplesStore,
+                    calls: calls
+                };
+
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                setSyncStatus('success', 'Guardado en Drive');
+            } catch(e) {
+                console.error("Error saving to Drive", e);
+                setSyncStatus('error', 'Error al guardar');
+            }
+        }
+
+        function setSyncStatus(type, text) {
+            const badge = document.getElementById('syncBadge');
+            const dot = document.getElementById('syncDot');
+            const label = document.getElementById('syncText');
+            label.textContent = text;
+
+            if (type === 'syncing') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping';
+                badge.className = 'inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 shrink-0';
+            } else if (type === 'success') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                badge.className = 'inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 shrink-0';
+            } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+                badge.className = 'inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border border-rose-200 shrink-0';
             }
         }
 
@@ -852,12 +796,12 @@
                     disciplesStore[trimmed] = [];
                 }
                 activeFamily = trimmed;
-                savePersistentData();
+                syncToCloud();
                 renderFamilyTabs();
                 populateFamilySelect();
                 applyFilters();
                 closeNewFamilyModal();
-                showToast(`Hoja "${trimmed}" creada correctamente`, 'success');
+                showToast(`Hoja "${trimmed}" creada y guardada en Drive`, 'success');
             } else {
                 switchFamilyTab(trimmed);
                 closeNewFamilyModal();
@@ -944,10 +888,10 @@
 
             if (!disciplesStore[fam]) disciplesStore[fam] = [];
             disciplesStore[fam].push({ nombre, apellido, celular });
-            savePersistentData();
+            syncToCloud();
 
             closeNewDiscipleModal();
-            showToast(`Discípulo ${nombre} ${apellido} guardado`, 'success');
+            showToast(`Discípulo ${nombre} ${apellido} guardado en Drive`, 'success');
 
             onFamilySelectChange(fam);
             document.getElementById('clienteInput').value = `${nombre} ${apellido}`;
@@ -962,7 +906,7 @@
             toastMessage.textContent = message;
             
             if (type === 'success') {
-                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 dark:text-emerald-500 text-lg';
+                toastIcon.className = 'fa-solid fa-cloud-arrow-up text-emerald-400 dark:text-emerald-500 text-lg';
             } else if (type === 'info') {
                 toastIcon.className = 'fa-solid fa-circle-info text-sky-400 dark:text-sky-500 text-lg';
             } else if (type === 'danger') {
@@ -1285,20 +1229,19 @@
                 fecha,
                 proximoSeguimiento,
                 oracion,
-                notas,
-                updatedAt: new Date().toISOString()
+                notas
             };
 
             if (id) {
                 const idx = calls.findIndex(c => c.id === id);
                 if (idx !== -1) calls[idx] = { id, ...callPayload };
-                showToast('Llamada actualizada con éxito', 'success');
+                showToast('Llamada actualizada', 'success');
             } else {
                 calls.unshift({ id: 'call_' + Date.now(), ...callPayload });
-                showToast('Llamada registrada con éxito', 'success');
+                showToast('Llamada guardada en Drive', 'success');
             }
 
-            savePersistentData();
+            syncToCloud();
             applyFilters();
             closeModal();
         };
@@ -1330,13 +1273,13 @@
             const name = call ? call.cliente : 'este registro';
             
             document.getElementById('confirmModalTitle').textContent = `¿Eliminar llamada de ${name}?`;
-            document.getElementById('confirmModalMessage').textContent = `Se removerá permanentemente este registro de llamada de la ${call?.familia || activeFamily}.`;
+            document.getElementById('confirmModalMessage').textContent = `Se removerá este registro de llamada en la hoja de Drive.`;
             
             onConfirmAction = () => {
                 calls = calls.filter(c => c.id !== id);
-                savePersistentData();
+                syncToCloud();
                 applyFilters();
-                showToast('Registro eliminado', 'danger');
+                showToast('Registro eliminado de Drive', 'danger');
             };
 
             document.getElementById('confirmModal').classList.remove('hidden');
@@ -1443,84 +1386,6 @@
             link.click();
             document.body.removeChild(link);
             showToast('Excel CSV exportado', 'success');
-        };
-
-        window.exportBackupJSON = function() {
-            const backupData = {
-                familyGroups,
-                disciplesStore,
-                calls,
-                exportedAt: new Date().toISOString()
-            };
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `Respaldo_Grupo_Conexion_${new Date().toISOString().slice(0,10)}.json`);
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-            showToast('Copia de respaldo descargada', 'success');
-        };
-
-        window.importBackupFile = function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const content = e.target.result;
-                    if (file.name.endsWith('.json')) {
-                        const parsed = JSON.parse(content);
-                        if (parsed.calls && Array.isArray(parsed.calls)) {
-                            calls = parsed.calls;
-                            if (parsed.familyGroups) familyGroups = parsed.familyGroups;
-                            if (parsed.disciplesStore) disciplesStore = parsed.disciplesStore;
-                            savePersistentData();
-                            renderFamilyTabs();
-                            populateFamilySelect();
-                            applyFilters();
-                            showToast('¡Respaldo restaurado con éxito!', 'success');
-                            return;
-                        }
-                    }
-                    
-                    // CSV fallback
-                    const lines = content.split('\n');
-                    let importedCount = 0;
-                    for (let i = 1; i < lines.length; i++) {
-                        const line = lines[i].trim();
-                        if (!line) continue;
-                        const cols = line.split(',').map(c => c.replace(/^"(.*)"$/, '$1').trim());
-                        if (cols.length >= 5) {
-                            const importedFam = cols[0] || activeFamily;
-                            if (!familyGroups.includes(importedFam)) familyGroups.push(importedFam);
-                            calls.unshift({
-                                id: 'imported_' + Date.now() + i,
-                                familia: importedFam,
-                                cliente: cols[1] || 'Discípulo Importado',
-                                telefono: cols[2] || '',
-                                motivo: cols[3] || 'Seguimiento Semanal',
-                                estado: cols[4] || 'Contactado',
-                                fecha: cols[5] || new Date().toISOString().slice(0, 16),
-                                proximoSeguimiento: cols[6] || '',
-                                oracion: cols[7] || '',
-                                notas: cols[8] || ''
-                            });
-                            importedCount++;
-                        }
-                    }
-                    savePersistentData();
-                    renderFamilyTabs();
-                    populateFamilySelect();
-                    applyFilters();
-                    showToast(`Se importaron ${importedCount} registros`, 'success');
-                } catch (err) {
-                    console.error(err);
-                    showToast('Error al leer el archivo de respaldo', 'danger');
-                }
-            };
-            reader.readAsText(file);
         };
 
         function escapeHtml(str) {
