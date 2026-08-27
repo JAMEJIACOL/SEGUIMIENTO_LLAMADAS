@@ -81,17 +81,17 @@
                             <h1 class="font-bold text-sm sm:text-base md:text-lg leading-snug text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
                                 <span class="truncate">GRUPO DE CONEXIÓN WILSON Y SANDRA</span>
                                 <span class="text-[10px] sm:text-xs font-normal px-2 py-0.5 rounded-full bg-presencia-50 text-presencia-700 dark:bg-presencia-950 dark:text-presencia-300 border border-presencia-200 dark:border-presencia-800 shrink-0">Su Presencia</span>
-                                <!-- Cloud Sync Indicator -->
-                                <span id="cloudStatusBadge" class="inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <span>Nube Activa</span>
+                                <!-- Status Badge -->
+                                <span id="saveStatusBadge" class="inline-flex items-center gap-1 text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    <span>Guardado automático</span>
                                 </span>
                             </h1>
                             <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Control y registro de llamadas de discipulado</p>
                         </div>
                     </div>
 
-                    <!-- Header Actions -->
+                    <!-- Header Actions (Optimized for Mobile Touch) -->
                     <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full md:w-auto overflow-x-auto custom-scrollbar pb-1 md:pb-0">
                         <button id="themeToggleBtn" onclick="toggleTheme()" title="Cambiar Tema" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg border border-slate-200 dark:border-slate-700 transition shrink-0">
                             <i class="fa-solid fa-moon dark:hidden text-sm"></i>
@@ -108,6 +108,11 @@
                             <span class="hidden xs:inline">Excel</span>
                         </button>
 
+                        <button onclick="exportBackupJSON()" title="Descargar Copia de Seguridad completa" class="inline-flex items-center space-x-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition shrink-0">
+                            <i class="fa-solid fa-download"></i>
+                            <span class="hidden sm:inline">Respaldo</span>
+                        </button>
+
                         <button onclick="openNewDiscipleModal()" class="inline-flex items-center space-x-1 bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs font-medium shadow-md transition active:scale-95 shrink-0">
                             <i class="fa-solid fa-user-plus"></i>
                             <span class="hidden sm:inline">+ Discípulo</span>
@@ -121,15 +126,14 @@
                     </div>
                 </div>
 
+                <!-- Family / Sheet Tabs Bar -->
                 <div class="flex items-center space-x-2 border-t border-slate-200 dark:border-slate-700/80 pt-2.5 mt-2 overflow-x-auto touch-scroll-x custom-scrollbar no-print">
                     <span class="text-[11px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1 shrink-0 flex items-center gap-1">
                         <i class="fa-solid fa-layer-group"></i>
                         <span class="hidden xs:inline">Hojas:</span>
                     </span>
                     
-                    <div id="familyTabsContainer" class="flex space-x-1.5 sm:space-x-2 shrink-0">
-                        <!-- Dynamic Tabs inserted here -->
-                    </div>
+                    <div id="familyTabsContainer" class="flex space-x-1.5 sm:space-x-2 shrink-0"></div>
 
                     <button onclick="openNewFamilyModal()" class="px-2.5 py-1.5 text-xs font-medium text-presencia-600 dark:text-presencia-400 bg-presencia-50 hover:bg-presencia-100 dark:bg-presencia-950/50 dark:hover:bg-presencia-900/50 rounded-lg border border-presencia-200 dark:border-presencia-800 transition shrink-0 flex items-center gap-1">
                         <i class="fa-solid fa-folder-plus text-xs"></i>
@@ -226,8 +230,8 @@
                 </div>
             </div>
 
+            <!-- Charts Section -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 no-print">
-                <!-- Bar Chart: Calls by Motivo -->
                 <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
                     <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
                         <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
@@ -241,7 +245,6 @@
                     </div>
                 </div>
 
-                <!-- Donut Chart: Calls by Status -->
                 <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
                     <div class="flex justify-between items-center mb-3">
                         <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
@@ -256,6 +259,7 @@
                 </div>
             </div>
 
+            <!-- Table & Report Container -->
             <div id="printableArea" class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
                 
                 <!-- Printable Report Header -->
@@ -282,27 +286,25 @@
                         </h2>
 
                         <!-- Secondary action buttons -->
-                        <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto text-xs">
+                        <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto text-xs flex-wrap">
                             <button onclick="resetFilters()" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 underline py-1">
                                 Restablecer
                             </button>
                             <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 shrink-0">
                                 <i class="fa-solid fa-file-import"></i>
-                                <span>Importar CSV</span>
-                                <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importCSV(event)">
+                                <span>Restaurar Respaldo</span>
+                                <input type="file" id="backupFileInput" accept=".json,.csv" class="hidden" onchange="importBackupFile(event)">
                             </label>
                         </div>
                     </div>
 
                     <!-- Search and Filter Selects Grid -->
                     <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
-                        <!-- Search Box -->
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                             <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Buscar discípulo, tel, oración..." class="w-full pl-9 pr-3 py-2 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
                         </div>
 
-                        <!-- Filter Status -->
                         <div>
                             <select id="filterStatus" onchange="applyFilters()" class="w-full py-2 px-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
                                 <option value="ALL">Todos los Estados</option>
@@ -314,7 +316,6 @@
                             </select>
                         </div>
 
-                        <!-- Filter Motivo -->
                         <div>
                             <select id="filterMotivo" onchange="applyFilters()" class="w-full py-2 px-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
                                 <option value="ALL">Todos los Motivos</option>
@@ -326,13 +327,13 @@
                             </select>
                         </div>
 
-                        <!-- Filter Date -->
                         <div>
                             <input type="date" id="filterDate" onchange="applyFilters()" class="w-full py-2 px-3 text-base sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-presencia-500 focus:outline-none dark:text-white">
                         </div>
                     </div>
                 </div>
 
+                <!-- Disciple Calls Table -->
                 <div class="overflow-x-auto touch-scroll-x custom-scrollbar">
                     <table class="w-full text-left text-sm min-w-[700px]">
                         <thead class="bg-slate-100 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 font-semibold uppercase text-[11px] tracking-wider">
@@ -355,9 +356,7 @@
                                 <th class="py-3 px-3.5 text-right no-print whitespace-nowrap">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-700">
-                            <!-- Rows dynamically populated -->
-                        </tbody>
+                        <tbody id="tableBody" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
                     </table>
                 </div>
 
@@ -472,7 +471,7 @@
 
                 <div class="flex justify-end space-x-3 pt-3 border-t border-slate-200 dark:border-slate-700 shrink-0">
                     <button type="button" onclick="closeModal()" class="px-4 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">Cancelar</button>
-                    <button type="submit" id="btnSaveCall" class="px-4 py-2 bg-presencia-600 hover:bg-presencia-700 text-white rounded-lg text-sm font-medium shadow transition">Guardar Registro</button>
+                    <button type="submit" class="px-4 py-2 bg-presencia-600 hover:bg-presencia-700 text-white rounded-lg text-sm font-medium shadow transition">Guardar Registro</button>
                 </div>
             </form>
         </div>
@@ -611,42 +610,18 @@
         </div>
     </div>
 
-    <!-- Notification Toast Container -->
+    <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 border border-slate-700 dark:border-slate-200 no-print">
         <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-lg"></i>
         <span id="toastMessage" class="text-sm font-medium"></span>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Global variables provided by environment
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'presencia-calls-app';
-        let firebaseConfig = null;
-        try {
-            if (typeof __firebase_config !== 'undefined') {
-                firebaseConfig = JSON.parse(__firebase_config);
-            }
-        } catch(e) {
-            console.error("Firebase config parse error", e);
-        }
-
-        let app = null;
-        let auth = null;
-        let db = null;
-        let currentUser = null;
-
-        if (firebaseConfig) {
-            app = initializeApp(firebaseConfig);
-            auth = getAuth(app);
-            db = getFirestore(app);
-        }
-
-        // Family groups & Master roster
-        let familyGroups = ['Familia Mejía', 'Familia Chimbí', 'Familia Reyes'];
-        let activeFamily = 'Familia Mejía';
+    <!-- App Engine & Local/Cloud Storage -->
+    <script>
+        // Storage keys
+        const STORAGE_KEY_CALLS = 'presencia_calls_data_v2';
+        const STORAGE_KEY_FAMILIES = 'presencia_families_data_v2';
+        const STORAGE_KEY_DISCIPLES = 'presencia_disciples_data_v2';
 
         const defaultMasterDisciples = {
             'Familia Mejía': [
@@ -739,8 +714,11 @@
             }
         ];
 
+        // State variables
+        let familyGroups = ['Familia Mejía', 'Familia Chimbí', 'Familia Reyes'];
+        let activeFamily = 'Familia Mejía';
         let calls = [];
-        let disciplesStore = JSON.parse(JSON.stringify(defaultMasterDisciples));
+        let disciplesStore = {};
         let filteredCalls = [];
         let currentPage = 1;
         const rowsPerPage = 6;
@@ -750,132 +728,66 @@
         // Chart instances
         let motivoChartInstance = null;
         let statusChartInstance = null;
-
-        // Pending confirm action
         let onConfirmAction = null;
 
-        // Helper paths
-        function getCallsCollection() {
-            return collection(db, 'artifacts', appId, 'public', 'data', 'calls');
-        }
-        function getDisciplesCollection() {
-            return collection(db, 'artifacts', appId, 'public', 'data', 'disciples');
+        // Initialize App
+        function initApp() {
+            loadTheme();
+            loadPersistentData();
+            initCharts();
+            renderFamilyTabs();
+            populateFamilySelect();
+            applyFilters();
         }
 
-        async function initializeAppWithCloud() {
+        // Persistence in localStorage
+        function loadPersistentData() {
+            try {
+                const storedFamilies = localStorage.getItem(STORAGE_KEY_FAMILIES);
+                if (storedFamilies) {
+                    familyGroups = JSON.parse(storedFamilies);
+                }
+
+                const storedDisciples = localStorage.getItem(STORAGE_KEY_DISCIPLES);
+                if (storedDisciples) {
+                    disciplesStore = JSON.parse(storedDisciples);
+                } else {
+                    disciplesStore = JSON.parse(JSON.stringify(defaultMasterDisciples));
+                    savePersistentData();
+                }
+
+                const storedCalls = localStorage.getItem(STORAGE_KEY_CALLS);
+                if (storedCalls) {
+                    calls = JSON.parse(storedCalls);
+                } else {
+                    calls = [...defaultInitialCalls];
+                    savePersistentData();
+                }
+            } catch (e) {
+                console.error("Error loading localStorage", e);
+                familyGroups = ['Familia Mejía', 'Familia Chimbí', 'Familia Reyes'];
+                disciplesStore = JSON.parse(JSON.stringify(defaultMasterDisciples));
+                calls = [...defaultInitialCalls];
+            }
+        }
+
+        function savePersistentData() {
+            try {
+                localStorage.setItem(STORAGE_KEY_FAMILIES, JSON.stringify(familyGroups));
+                localStorage.setItem(STORAGE_KEY_DISCIPLES, JSON.stringify(disciplesStore));
+                localStorage.setItem(STORAGE_KEY_CALLS, JSON.stringify(calls));
+            } catch (e) {
+                console.error("Error saving to localStorage", e);
+            }
+        }
+
+        function loadTheme() {
             const isDark = localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
             if (isDark) {
                 document.documentElement.classList.add('dark');
             } else {
                 document.documentElement.classList.remove('dark');
             }
-
-            initCharts();
-            renderFamilyTabs();
-            populateFamilySelect();
-
-            if (!auth || !db) {
-                console.warn("Cloud backend not available in this environment. Falling back to local in-memory store.");
-                calls = [...defaultInitialCalls];
-                applyFilters();
-                return;
-            }
-
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (err) {
-                console.error("Auth initialization error:", err);
-                try {
-                    await signInAnonymously(auth);
-                } catch(e) {
-                    console.error("Fallback anonymous auth error:", e);
-                }
-            }
-
-            onAuthStateChanged(auth, (user) => {
-                currentUser = user;
-                if (!user) return;
-                setupRealtimeListeners();
-            });
-        }
-
-        function setupRealtimeListeners() {
-            if (!currentUser || !db) return;
-
-            // Config listener
-            const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'family_groups');
-            onSnapshot(configDocRef, async (snapshot) => {
-                if (snapshot.exists()) {
-                    const data = snapshot.data();
-                    if (data && Array.isArray(data.list) && data.list.length > 0) {
-                        familyGroups = data.list;
-                        renderFamilyTabs();
-                        populateFamilySelect();
-                    }
-                } else {
-                    await setDoc(configDocRef, { list: familyGroups });
-                }
-            }, (err) => console.error("Error listening to families config:", err));
-
-            // Disciples listener
-            const disciplesQuery = getDisciplesCollection();
-            onSnapshot(disciplesQuery, async (snapshot) => {
-                if (!snapshot.empty) {
-                    const loadedDisciples = {};
-                    familyGroups.forEach(f => loadedDisciples[f] = []);
-
-                    snapshot.forEach(docSnap => {
-                        const item = docSnap.data();
-                        const fam = item.familia || 'Familia Mejía';
-                        if (!loadedDisciples[fam]) loadedDisciples[fam] = [];
-                        loadedDisciples[fam].push({
-                            id: docSnap.id,
-                            nombre: item.nombre || '',
-                            apellido: item.apellido || '',
-                            celular: item.celular || ''
-                        });
-                    });
-                    disciplesStore = loadedDisciples;
-                    populateFamilySelect();
-                } else {
-                    for (const fam of Object.keys(defaultMasterDisciples)) {
-                        for (const d of defaultMasterDisciples[fam]) {
-                            await addDoc(getDisciplesCollection(), {
-                                familia: fam,
-                                nombre: d.nombre,
-                                apellido: d.apellido,
-                                celular: d.celular,
-                                createdAt: new Date().toISOString()
-                            });
-                        }
-                    }
-                }
-            }, (err) => console.error("Error listening to disciples:", err));
-
-            // Calls listener
-            const callsQuery = getCallsCollection();
-            onSnapshot(callsQuery, async (snapshot) => {
-                if (!snapshot.empty) {
-                    const cloudCalls = [];
-                    snapshot.forEach(docSnap => {
-                        cloudCalls.push({
-                            id: docSnap.id,
-                            ...docSnap.data()
-                        });
-                    });
-                    calls = cloudCalls;
-                    applyFilters();
-                } else {
-                    for (const c of defaultInitialCalls) {
-                        const { id, ...callData } = c;
-                        await addDoc(getCallsCollection(), callData);
-                    }
-                }
-            }, (err) => console.error("Error listening to calls:", err));
         }
 
         window.toggleTheme = function() {
@@ -915,7 +827,7 @@
             activeFamily = family;
             renderFamilyTabs();
             applyFilters();
-            showToast(`Cambiado a la hoja: ${family}`, 'info');
+            showToast(`Hoja activa: ${family}`, 'info');
         };
 
         window.openNewFamilyModal = function() {
@@ -928,7 +840,7 @@
             document.getElementById('newFamilyModal').classList.add('hidden');
         };
 
-        window.handleSaveNewFamily = async function(event) {
+        window.handleSaveNewFamily = function(event) {
             event.preventDefault();
             const nameInput = document.getElementById('newFamilyNameInput');
             const trimmed = nameInput.value.trim();
@@ -940,17 +852,12 @@
                     disciplesStore[trimmed] = [];
                 }
                 activeFamily = trimmed;
-
-                if (db && currentUser) {
-                    const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'family_groups');
-                    await setDoc(configDocRef, { list: familyGroups });
-                }
-
+                savePersistentData();
                 renderFamilyTabs();
                 populateFamilySelect();
                 applyFilters();
                 closeNewFamilyModal();
-                showToast(`Nueva hoja "${trimmed}" creada y sincronizada`, 'success');
+                showToast(`Hoja "${trimmed}" creada correctamente`, 'success');
             } else {
                 switchFamilyTab(trimmed);
                 closeNewFamilyModal();
@@ -1028,28 +935,19 @@
             document.getElementById('newDiscipleModal').classList.add('hidden');
         };
 
-        window.handleSaveNewDisciple = async function(event) {
+        window.handleSaveNewDisciple = function(event) {
             event.preventDefault();
             const fam = document.getElementById('discipleFamilyInput').value;
             const nombre = document.getElementById('discipleNombreInput').value.trim();
             const apellido = document.getElementById('discipleApellidoInput').value.trim();
             const celular = document.getElementById('discipleCelularInput').value.trim();
 
-            if (db && currentUser) {
-                await addDoc(getDisciplesCollection(), {
-                    familia: fam,
-                    nombre,
-                    apellido,
-                    celular,
-                    createdAt: new Date().toISOString()
-                });
-            } else {
-                if (!disciplesStore[fam]) disciplesStore[fam] = [];
-                disciplesStore[fam].push({ nombre, apellido, celular });
-            }
+            if (!disciplesStore[fam]) disciplesStore[fam] = [];
+            disciplesStore[fam].push({ nombre, apellido, celular });
+            savePersistentData();
 
             closeNewDiscipleModal();
-            showToast(`Discípulo ${nombre} ${apellido} guardado en la nube`, 'success');
+            showToast(`Discípulo ${nombre} ${apellido} guardado`, 'success');
 
             onFamilySelectChange(fam);
             document.getElementById('clienteInput').value = `${nombre} ${apellido}`;
@@ -1064,7 +962,7 @@
             toastMessage.textContent = message;
             
             if (type === 'success') {
-                toastIcon.className = 'fa-solid fa-cloud-check text-emerald-400 dark:text-emerald-500 text-lg';
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 dark:text-emerald-500 text-lg';
             } else if (type === 'info') {
                 toastIcon.className = 'fa-solid fa-circle-info text-sky-400 dark:text-sky-500 text-lg';
             } else if (type === 'danger') {
@@ -1364,7 +1262,7 @@
             document.getElementById('callModal').classList.add('hidden');
         };
 
-        window.handleFormSubmit = async function(event) {
+        window.handleFormSubmit = function(event) {
             event.preventDefault();
 
             const id = document.getElementById('callId').value;
@@ -1391,25 +1289,17 @@
                 updatedAt: new Date().toISOString()
             };
 
-            if (db && currentUser) {
-                if (id) {
-                    const callDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'calls', id);
-                    await updateDoc(callDocRef, callPayload);
-                    showToast('Llamada actualizada y sincronizada', 'success');
-                } else {
-                    await addDoc(getCallsCollection(), callPayload);
-                    showToast('Llamada guardada en la nube', 'success');
-                }
+            if (id) {
+                const idx = calls.findIndex(c => c.id === id);
+                if (idx !== -1) calls[idx] = { id, ...callPayload };
+                showToast('Llamada actualizada con éxito', 'success');
             } else {
-                if (id) {
-                    const idx = calls.findIndex(c => c.id === id);
-                    if (idx !== -1) calls[idx] = { id, ...callPayload };
-                } else {
-                    calls.unshift({ id: Date.now().toString(), ...callPayload });
-                }
-                applyFilters();
+                calls.unshift({ id: 'call_' + Date.now(), ...callPayload });
+                showToast('Llamada registrada con éxito', 'success');
             }
 
+            savePersistentData();
+            applyFilters();
             closeModal();
         };
 
@@ -1440,17 +1330,13 @@
             const name = call ? call.cliente : 'este registro';
             
             document.getElementById('confirmModalTitle').textContent = `¿Eliminar llamada de ${name}?`;
-            document.getElementById('confirmModalMessage').textContent = `Se removerá permanentemente de la nube este registro de llamada de la ${call?.familia || activeFamily}.`;
+            document.getElementById('confirmModalMessage').textContent = `Se removerá permanentemente este registro de llamada de la ${call?.familia || activeFamily}.`;
             
-            onConfirmAction = async () => {
-                if (db && currentUser) {
-                    const callDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'calls', id);
-                    await deleteDoc(callDocRef);
-                } else {
-                    calls = calls.filter(c => c.id !== id);
-                    applyFilters();
-                }
-                showToast('Registro eliminado de la nube', 'danger');
+            onConfirmAction = () => {
+                calls = calls.filter(c => c.id !== id);
+                savePersistentData();
+                applyFilters();
+                showToast('Registro eliminado', 'danger');
             };
 
             document.getElementById('confirmModal').classList.remove('hidden');
@@ -1519,9 +1405,9 @@
                 jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
             };
 
-            showToast('Generando reporte PDF para tu líder...', 'info');
+            showToast('Generando reporte PDF...', 'info');
             html2pdf().set(opt).from(element).save().then(() => {
-                showToast('Reporte PDF descargado exitosamente', 'success');
+                showToast('Reporte PDF descargado', 'success');
             }).catch(err => {
                 console.error(err);
                 window.print();
@@ -1556,61 +1442,83 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast('Excel CSV exportado exitosamente', 'success');
+            showToast('Excel CSV exportado', 'success');
         };
 
-        window.importCSV = async function(event) {
+        window.exportBackupJSON = function() {
+            const backupData = {
+                familyGroups,
+                disciplesStore,
+                calls,
+                exportedAt: new Date().toISOString()
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `Respaldo_Grupo_Conexion_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast('Copia de respaldo descargada', 'success');
+        };
+
+        window.importBackupFile = function(event) {
             const file = event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onload = async function(e) {
-                const text = e.target.result;
-                const lines = text.split('\n');
-                if (lines.length < 2) return;
-
-                let importedCount = 0;
-                for (let i = 1; i < lines.length; i++) {
-                    const line = lines[i].trim();
-                    if (!line) continue;
-                    
-                    const cols = line.split(',').map(col => col.replace(/^"(.*)"$/, '$1').trim());
-                    if (cols.length >= 5) {
-                        const importedFam = cols[0] || activeFamily;
-                        if (!familyGroups.includes(importedFam)) {
-                            familyGroups.push(importedFam);
+            reader.onload = function(e) {
+                try {
+                    const content = e.target.result;
+                    if (file.name.endsWith('.json')) {
+                        const parsed = JSON.parse(content);
+                        if (parsed.calls && Array.isArray(parsed.calls)) {
+                            calls = parsed.calls;
+                            if (parsed.familyGroups) familyGroups = parsed.familyGroups;
+                            if (parsed.disciplesStore) disciplesStore = parsed.disciplesStore;
+                            savePersistentData();
+                            renderFamilyTabs();
+                            populateFamilySelect();
+                            applyFilters();
+                            showToast('¡Respaldo restaurado con éxito!', 'success');
+                            return;
                         }
-                        
-                        const newCallData = {
-                            familia: importedFam,
-                            cliente: cols[1] || 'Discípulo Importado',
-                            telefono: cols[2] || '',
-                            motivo: cols[3] || 'Seguimiento Semanal',
-                            estado: cols[4] || 'Contactado',
-                            fecha: cols[5] || new Date().toISOString().slice(0, 16),
-                            proximoSeguimiento: cols[6] || '',
-                            oracion: cols[7] || '',
-                            notas: cols[8] || ''
-                        };
-
-                        if (db && currentUser) {
-                            await addDoc(getCallsCollection(), newCallData);
-                        } else {
-                            calls.unshift({ id: Date.now().toString() + i, ...newCallData });
-                        }
-                        importedCount++;
                     }
+                    
+                    // CSV fallback
+                    const lines = content.split('\n');
+                    let importedCount = 0;
+                    for (let i = 1; i < lines.length; i++) {
+                        const line = lines[i].trim();
+                        if (!line) continue;
+                        const cols = line.split(',').map(c => c.replace(/^"(.*)"$/, '$1').trim());
+                        if (cols.length >= 5) {
+                            const importedFam = cols[0] || activeFamily;
+                            if (!familyGroups.includes(importedFam)) familyGroups.push(importedFam);
+                            calls.unshift({
+                                id: 'imported_' + Date.now() + i,
+                                familia: importedFam,
+                                cliente: cols[1] || 'Discípulo Importado',
+                                telefono: cols[2] || '',
+                                motivo: cols[3] || 'Seguimiento Semanal',
+                                estado: cols[4] || 'Contactado',
+                                fecha: cols[5] || new Date().toISOString().slice(0, 16),
+                                proximoSeguimiento: cols[6] || '',
+                                oracion: cols[7] || '',
+                                notas: cols[8] || ''
+                            });
+                            importedCount++;
+                        }
+                    }
+                    savePersistentData();
+                    renderFamilyTabs();
+                    populateFamilySelect();
+                    applyFilters();
+                    showToast(`Se importaron ${importedCount} registros`, 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Error al leer el archivo de respaldo', 'danger');
                 }
-
-                if (db && currentUser) {
-                    const configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'family_groups');
-                    await setDoc(configDocRef, { list: familyGroups });
-                }
-
-                renderFamilyTabs();
-                populateFamilySelect();
-                applyFilters();
-                showToast(`Se importaron y sincronizaron ${importedCount} registros`, 'success');
             };
             reader.readAsText(file);
         };
@@ -1619,9 +1527,8 @@
             return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        // Run application on start
         window.addEventListener('DOMContentLoaded', () => {
-            initializeAppWithCloud();
+            initApp();
         });
     </script>
 </body>
